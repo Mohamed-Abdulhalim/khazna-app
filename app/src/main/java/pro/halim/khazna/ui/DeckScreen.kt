@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -94,7 +95,12 @@ fun DeckScreen(
     }
     val done = pager.currentPage >= deck.size
     Box(Modifier.fillMaxSize().background(if (done) Paper.ground else pack.byId.getValue(deck[pager.currentPage].id).kind.note.ground)) {
-        VerticalPager(pager, Modifier.fillMaxSize(), beyondViewportPageCount = 1) { page ->
+        VerticalPager(
+            state = pager,
+            modifier = Modifier.fillMaxSize(),
+            beyondViewportPageCount = 1,
+            flingBehavior = PagerDefaults.flingBehavior(pager, snapPositionalThreshold = 0.15f),
+        ) { page ->
             val entry = deck.getOrNull(page)
             if (entry == null) {
                 ClosingPage(

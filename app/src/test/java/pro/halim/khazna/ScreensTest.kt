@@ -117,6 +117,13 @@ class ScreensTest {
     }
 
     @Test
+    fun aSlowShortSwipeStillTurnsThePage() {
+        start()
+        rule.onRoot().performTouchInput { swipeUp(startY = height * 0.7f, endY = height * 0.45f, durationMillis = 2500) }
+        rule.onNodeWithText("2 of 5").assertIsDisplayed()
+    }
+
+    @Test
     fun aSavedCardComesBackAsAQuestion() {
         start(Progress(day = today - 1, seen = mapOf("fees" to today - 3), saved = mapOf("fees" to Review(0, today))))
         shot("12-question")
