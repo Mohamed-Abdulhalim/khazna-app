@@ -1,0 +1,7 @@
+<resources>
+    <color name="oxblood">#2B0E14</color>
+    <style name="Theme.Khazna" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/oxblood</item>
+        <item name="android:colorBackground">@color/oxblood</item>
+    </style>
+</resources>
